@@ -1,0 +1,334 @@
+{
+  "groups": {
+    "normal": {
+      "beta1": 0.9,
+      "beta2": 0.975,
+      "eps": 1e-06
+    },
+    "other": {
+      "beta1": 0.85,
+      "beta2": 0.975,
+      "eps": 1e-06
+    }
+  },
+  "tensors": {
+    "wide": {
+      "physical_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "group": "normal"
+    },
+    "freq": {
+      "physical_ids": [
+        2,
+        3,
+        1
+      ],
+      "group": "normal"
+    },
+    "bad_alias": {
+      "physical_ids": [
+        0
+      ],
+      "group": "other"
+    }
+  },
+  "source": {
+    "shape": [
+      4,
+      3
+    ],
+    "master": [
+      [
+        1,
+        0.5,
+        -0.5
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        -0.5,
+        0.25,
+        1
+      ],
+      [
+        2,
+        -2,
+        1
+      ]
+    ],
+    "moment1": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "moment2": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "step": "a",
+      "lr": 0.01,
+      "wd": 0.01,
+      "grad_max_norm": 1.0,
+      "batches": [
+        {
+          "id": "a0",
+          "tensor": "wide",
+          "rows": [
+            2,
+            2
+          ],
+          "vals": [
+            [
+              16,
+              16,
+              0
+            ],
+            [
+              8,
+              0,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "a1",
+          "tensor": "freq",
+          "rows": [
+            0,
+            1
+          ],
+          "vals": [
+            [
+              -20,
+              -8,
+              -16
+            ],
+            [
+              0,
+              8,
+              24
+            ]
+          ]
+        },
+        {
+          "id": "a0",
+          "tensor": "wide",
+          "rows": [
+            2,
+            2
+          ],
+          "vals": [
+            [
+              16,
+              16,
+              0
+            ],
+            [
+              8,
+              0,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": "b",
+      "lr": 0.02,
+      "wd": 0.015,
+      "grad_max_norm": 1.0,
+      "batches": [
+        {
+          "id": "b0",
+          "tensor": "wide",
+          "rows": [
+            0
+          ],
+          "vals": [
+            [
+              "Inf",
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": "c",
+      "lr": 0.014,
+      "wd": 0.0,
+      "grad_max_norm": 2,
+      "batches": [
+        {
+          "id": "c0",
+          "tensor": "wide",
+          "rows": [
+            0,
+            1
+          ],
+          "vals": [
+            [
+              2,
+              0,
+              -2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": "d",
+      "lr": 0.015,
+      "wd": 0.17,
+      "grad_max_norm": 0.75,
+      "batches": [
+        {
+          "id": "d0",
+          "tensor": "wide",
+          "rows": [
+            0
+          ],
+          "vals": [
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": "e",
+      "lr": 0.005,
+      "wd": 0.005,
+      "grad_max_norm": 1.5,
+      "batches": [
+        {
+          "id": "e0",
+          "tensor": "freq",
+          "rows": [
+            0
+          ],
+          "vals": [
+            [
+              1,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "read_events": [
+    {
+      "after": "a",
+      "open": "first"
+    },
+    {
+      "after": "c",
+      "open": "second"
+    },
+    {
+      "after": "d",
+      "read": "first",
+      "tensor": "wide",
+      "rows": [
+        2,
+        3
+      ]
+    },
+    {
+      "after": "d",
+      "read": "second",
+      "tensor": "freq",
+      "rows": [
+        0,
+        1
+      ]
+    },
+    {
+      "after": "d",
+      "release": "first"
+    },
+    {
+      "after": "e",
+      "read": "second",
+      "tensor": "freq",
+      "rows": [
+        0,
+        1
+      ]
+    }
+  ],
+  "scale": {
+    "initial": 16,
+    "min": 2,
+    "max": 64,
+    "growth_interval": 2,
+    "growth": 2,
+    "backoff": 0.5
+  },
+  "load": {
+    "rows": 131072,
+    "width": 64,
+    "steps": 36,
+    "touched_per_step": 32,
+    "seed": 3188,
+    "views": 4,
+    "workspace_bytes": 7460000,
+    "rounding_key": 16418
+  }
+}
